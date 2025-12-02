@@ -1,11 +1,24 @@
 const postsResolvers = require('./posts');
-const userResolvers = require ('./users');
-
+const usersResolvers = require('./users');
+const commentResolvers = require('./comment');
 module.exports = {
-    Query: {
-        ...postsResolvers.Query
-    },
-    Mutation : {
-        ...userResolvers.Mutation
-    }
-}
+  Post:{
+    likeCount:(parent) => parent.likes.length,
+    
+    commentCount:(parent)=>
+     parent.comments.length
+  
+  },
+  Query: {
+    ...postsResolvers.Query,
+  },
+
+  Mutation: {
+    ...usersResolvers.Mutation,
+    ...postsResolvers.Mutation,
+...commentResolvers.Mutation
+  },
+  Subscription: {
+    ...postsResolvers.Subscription,
+  },
+};
